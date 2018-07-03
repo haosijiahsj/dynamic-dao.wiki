@@ -79,7 +79,7 @@ int update(Entity entity);
 ```
 3. @Query  
 a. 在不指定entityClass时，默认返回List<Map<String, Object>>  
-b. 使用命名占位符必须使用named = true
+b. 使用命名占位符必须使用named = true  
 c. 分页查询必须使用命名占位符，传入参数必须为Map<String, Object>和PageParam
 * 默认返回List<Map<String, Object>>
 ```java
