@@ -36,7 +36,7 @@ public class DynamicDaoConfig {
 * 使用方式  
 dao层在接口上使用注解@Save @Update @BatchUpdate @Query  
 service层在dao接口字段使用@DynamicDao注解
-* 使用示例
+## 使用示例
 1. @Save  
 * 使用?占位符
 ```java
