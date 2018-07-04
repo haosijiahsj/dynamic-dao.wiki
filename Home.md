@@ -94,7 +94,7 @@ List<Map<String, Object>> query(Map<String, Object> map);
 @Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
 List<Entity> query(int id);
 
-@Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
+@Query(value = "select id, name, sex from table_name where id = :id", named = true, entityClass = Entity.class)
 List<Entity> query(Map<String, Object> map);
 ```
 * 动态查询（根据传入map中该值是否是null来决定是否拼接该条件，operator拼接到该条件前面，没有命名占位符的条件会直接拼接）
