@@ -65,7 +65,7 @@ int save(Entity entity);
 * 使用?占位符
 ```java
 @Update("UPDATE table_name SET column1 = ?, column2 = ? WHERE id = ?")
-int update(String column1, String column2, intid);
+int update(String column1, String column2, int id);
 ```
 * 使用命名占位符  
 ```java
