@@ -45,7 +45,7 @@ int save(int column1, int column2, String column3);
 ```
 * 使用命名占位符  
 ```java
-@Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)", named = true)
+@Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)")
 int save(Map<String, Object> map);
 ```
 * 返回主键（默认返回成功条数）
@@ -53,7 +53,7 @@ int save(Map<String, Object> map);
 @Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (?, ?, ?)", returnKey = true)
 int save(int column1, int column2, String column3);
 
-@Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)", named = true, returnKey = true)
+@Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)", returnKey = true)
 int save(Map<String, Object> map);
 ```
 * 实体类使用JPA注解
@@ -69,7 +69,7 @@ int update(String column1, String column2, int id);
 ```
 * 使用命名占位符  
 ```java
-@Update(value = "UPDATE table_name SET column1 = :2, column2 = :3 WHERE id = :1", named = true)
+@Update(value = "UPDATE table_name SET column1 = :2, column2 = :3 WHERE id = :1")
 int update(Map<String, Object> map);
 ```
 * 实体类使用JPA注解（此方式默认使用实体类中的@id字段作为WHERE条件）
@@ -80,7 +80,7 @@ int update(Entity entity);
 3. @Query  
 a. 在不指定entityClass时，默认返回List<Map<String, Object>>  
 b. 使用命名占位符必须使用named = true  
-c. 分页查询必须使用命名占位符，传入参数必须为Map<String, Object>和PageParam
+c. 分页查询必须使用命名占位符，传入参数为Map<String, Object>和PageParam
 * 默认返回List<Map<String, Object>>
 ```java
 @Query("select * from table_name where id = ?")
@@ -94,12 +94,12 @@ List<Map<String, Object>> query(Map<String, Object> map);
 @Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
 List<Entity> query(int id);
 
-@Query(value = "select id, name, sex from table_name where id = :id", named = true, entityClass = Entity.class)
+@Query(value = "select id, name, sex from table_name where id = :id", entityClass = Entity.class)
 List<Entity> query(Map<String, Object> map);
 ```
 * 动态查询（根据传入map中该值是否是null来决定是否拼接该条件，operator拼接到该条件前面，没有命名占位符的条件会直接拼接）
 ```java
-@Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class, named = true)
+@Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
 @Conditions({
     @Condition(value = "sex = :sex"),
     @Condition(value = "name LIKE :name", operator = Operator.OR)
@@ -109,12 +109,12 @@ List<Entity> query(Map<String, Object> map);
 ```
 * 分页查询（不返回页数条数相关信息）
 ```java
-@Query(value = "select id, name, sex from table_name where id = :id", entityClass = Entity.class, named = true)
+@Query(value = "select id, name, sex from table_name where id = :id", entityClass = Entity.class)
 List<Entity> query(Map<String, Object> paramMap, PageParam pageParam);
 ```
 * 分页查询（返回页数条数相关信息）
 ```java
-@Query(value = "select id, name, sex from table_name", entityClass = Entity.class, named = true)
+@Query(value = "select id, name, sex from table_name", entityClass = Entity.class)
 @Conditions({
     @Condition(value = "sex = :sex"),
     @Condition(value = "name LIKE :name", operator = Operator.OR)
