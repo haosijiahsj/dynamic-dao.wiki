@@ -1,14 +1,5 @@
 ## 概述
-基于sping-jdbc，使用注解的方式代替代码中繁琐的映射，支持动态条件查询
-## 使用前提
-* 引入依赖
-```java
-<dependency>
-  <groupId>com.zzz</groupId>
-  <artifactId>dynamic-dao</artifactId>
-  <version>${dynamic-dao.version}</version>
-</dependency>
-```
+基于sping-jdbc
 ## 配置方式
 * 使用注解方式
 ```java
