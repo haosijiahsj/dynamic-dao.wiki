@@ -43,10 +43,13 @@ service层在dao接口字段使用@DynamicDao注解
 @Save("INSERT INTO table_name(column1, column2, column3) VALUES (?, ?, ?)")
 int save(int column1, int column2, String column3);
 ```
-* 使用命名占位符  
+* 使用具名占位符  
 ```java
-@Save(value = "INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)")
+@Save("INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)")
 int save(Map<String, Object> map);
+
+@Save("INSERT INTO table_name(column1, column2, column3) VALUES (:1, :2, :3)")
+int save(@Param("1") int a, @Param("2") int b, @Param("3") int c);
 ```
 * 返回主键（默认返回成功条数）
 ```java
@@ -67,7 +70,7 @@ int save(Entity entity);
 @Update("UPDATE table_name SET column1 = ?, column2 = ? WHERE id = ?")
 int update(String column1, String column2, int id);
 ```
-* 使用命名占位符  
+* 使用具名占位符  
 ```java
 @Update(value = "UPDATE table_name SET column1 = :2, column2 = :3 WHERE id = :1")
 int update(Map<String, Object> map);
@@ -79,8 +82,9 @@ int update(Entity entity);
 ```
 3. @Query  
 a. 在不指定entityClass时，默认返回List<Map<String, Object>>  
-b. 使用命名占位符必须使用named = true  
-c. 分页查询必须使用命名占位符，传入参数为Map<String, Object>和PageParam
+b. 单个参数使用具名参数请在参数前添加@Param注解
+c. 指定entityClass则会自动将结果映射到字段中，前提：列名与字段名相同，若字段中使用了@Column注解则使用注解中的name，支持枚举转换，日期转换
+d. @SingleColumn注解支持返回单列
 * 默认返回List<Map<String, Object>>
 ```java
 @Query("select * from table_name where id = ?")
