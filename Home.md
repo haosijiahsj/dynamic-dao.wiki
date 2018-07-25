@@ -5,24 +5,15 @@
 ```java
 @Configuration
 public class DynamicDaoConfig {
-    @Autowired
-    private DataSource dataSource;
     @Bean
-    public AutoInjectDynamicDaoBean autoInjectDynamicDaoBean() {
-        AutoInjectDynamicDaoBean autoInjectDynamicDaoBean = new AutoInjectDynamicDaoBean();
-        autoInjectDynamicDaoBean.setDaoPackage("com.zzz.dynamicDao");
-        autoInjectDynamicDaoBean.setDataSource(dataSource);
-
-        return autoInjectDynamicDaoBean;
+    public InjectDaoBeanPostProcessor injectDaoBeanPostProcessor() {
+        return new InjectDaoBeanPostProcessor();
     }
 }
 ```
 * 使用xml方式
 ```java
-<bean class="com.zzz.AutoInjectDynamicDaoBean">
-    <property name="dataSource" ref="dataSource" />
-    <property name="daoPackage" ref="com.xxx.xxx.dao" />
-</bean>
+<bean class="com.husj.dynamicdao.InjectDaoBeanPostProcessor" />
 ```
 * 使用方式  
 dao层在接口上使用注解@Save @Update @BatchUpdate @Query  
@@ -72,11 +63,7 @@ int update(Map<String, Object> map);
 int update(Entity entity);
 ```
 3. @Query  
-a. 在不指定entityClass时，默认返回List<Map<String, Object>>  
-b. 单个参数使用具名参数请在参数前添加@Param注解
-c. 指定entityClass则会自动将结果映射到字段中，前提：列名与字段名相同，若字段中使用了@Column注解则使用注解中的name，支持枚举转换，日期转换
-d. @SingleColumn注解支持返回单列
-* 默认返回List<Map<String, Object>>
+* 返回List<Map<String, Object>>
 ```java
 @Query("select * from table_name where id = ?")
 List<Map<String, Object>> query(int id);
@@ -86,15 +73,15 @@ List<Map<String, Object>> query(Map<String, Object> map);
 ```
 * 返回值封装到对象中（返回列的名称要与实体类中字段名相同，不区分大小写）
 ```java
-@Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
+@Query("select id, name, sex from table_name where id = ?")
 List<Entity> query(int id);
 
-@Query(value = "select id, name, sex from table_name where id = :id", entityClass = Entity.class)
+@Query("select id, name, sex from table_name where id = :id")
 List<Entity> query(Map<String, Object> map);
 ```
 * 动态查询（根据传入map中该值是否是null来决定是否拼接该条件，operator拼接到该条件前面，没有命名占位符的条件会直接拼接）
 ```java
-@Query(value = "select id, name, sex from table_name where id = ?", entityClass = Entity.class)
+@Query("select id, name, sex from table_name where id = ?")
 @Conditions({
     @Condition(value = "sex = :sex"),
     @Condition(value = "name LIKE :name", operator = Operator.OR)
@@ -104,12 +91,12 @@ List<Entity> query(Map<String, Object> map);
 ```
 * 分页查询（不返回页数条数相关信息）
 ```java
-@Query(value = "select id, name, sex from table_name where id = :id", entityClass = Entity.class)
+@Query("select id, name, sex from table_name where id = :id")
 List<Entity> query(Map<String, Object> paramMap, PageParam pageParam);
 ```
 * 分页查询（返回页数条数相关信息）
 ```java
-@Query(value = "select id, name, sex from table_name", entityClass = Entity.class)
+@Query("select id, name, sex from table_name")
 @Conditions({
     @Condition(value = "sex = :sex"),
     @Condition(value = "name LIKE :name", operator = Operator.OR)
